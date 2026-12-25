@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鬽影直播_高清互动直播平台_手机真人秀直播间</title>
+<meta name="description" content="鬽影直播是面向年轻人的高清互动直播平台，提供真人秀直播、才艺主播、互动连麦与直播间玩法，支持多端流畅观看，打造沉浸式夜间直播体验。">
+<meta name="keywords" content="鬽影直播,高清互动直播平台,手机真人秀直播间,才艺主播,互动连麦">
+<meta property="og:title" content="鬽影直播_高清互动直播平台_手机真人秀直播间">
+<meta property="og:description" content="鬽影直播聚焦高清互动直播，汇聚真人秀主播与才艺达人，支持互动连麦、弹幕玩法与多端流畅观看。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#6d4aff;
+  --brand-2:#ff5fa2;
+  --brand-3:#25d0c0;
+  --ink:#141225;
+  --ink-2:#2c2a44;
+  --muted:#6a6885;
+  --line:#e3e0f0;
+  --bg:#f6f5fb;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 12px 34px rgba(24,20,64,.08);
+  --shadow-hover:0 20px 46px rgba(24,20,64,.16);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;margin:0;padding:0;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,245,251,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{
+  font-size:1.42rem;font-weight:800;letter-spacing:.06em;
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:flex;align-items:center;gap:.55rem;
+}
+.logo-dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));
+  box-shadow:0 0 0 6px rgba(109,74,255,.13);
+  flex:none;
+}
+.nav-list{display:flex;gap:.4rem;align-items:center;}
+.nav-list a{
+  display:block;padding:.5rem .9rem;border-radius:999px;
+  font-size:.95rem;color:var(--ink-2);transition:.24s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eae7ff;color:var(--brand);}
+.nav-list a.active{background:var(--brand);color:#fff;}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;width:44px;height:44px;align-items:center;justify-content:center;
+  flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 480px at 82% -10%,rgba(255,95,162,.24),transparent 62%),
+    radial-gradient(760px 420px at 8% 12%,rgba(37,208,192,.22),transparent 60%),
+    linear-gradient(160deg,#1b1740 0%,#2a1f63 48%,#3a2270 100%);
+  color:#fff;
+  padding:5.2rem 0 4.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(closest-side,rgba(109,74,255,.42),transparent 70%);
+  filter:blur(10px);pointer-events:none;
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.34rem .9rem;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  font-size:.84rem;letter-spacing:.08em;
+}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--brand-3);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.72);}}
+.hero h1{
+  font-size:clamp(2rem,4.4vw,3.15rem);line-height:1.24;margin:1.1rem 0 1rem;
+  font-weight:800;letter-spacing:.01em;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#ffd66b,var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:#d9d5f5;font-size:1.03rem;max-width:46ch;margin:0 0 1.8rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.82rem 1.6rem;border-radius:999px;border:1px solid transparent;
+  font-size:.98rem;font-weight:600;transition:.26s;background:var(--card);color:var(--ink);
+}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 12px 30px rgba(109,74,255,.34);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(109,74,255,.46);}
+.btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.2);}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.4rem;}
+.hero-stats div b{display:block;font-size:1.55rem;font-weight:800;color:#fff;}
+.hero-stats div span{font-size:.85rem;color:#b9b4de;}
+.hero-visual{
+  position:relative;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 26px 60px rgba(6,4,26,.5);
+  aspect-ratio:4/3;background:#151233;
+}
+.hero-visual img{width:100%;height:100%;object-fit:cover;opacity:.92;}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;right:1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.7rem 1rem;border-radius:14px;
+  background:rgba(15,12,40,.62);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.16);font-size:.86rem;color:#eae7ff;
+}
+.live-tag{display:inline-flex;align-items:center;gap:.4rem;color:#ffd66b;font-weight:700;}
+
+/* ---------- Section base ---------- */
+.section{padding:4.4rem 0;}
+.section-head{max-width:58ch;margin-bottom:2.4rem;}
+.section-head .kicker{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+  color:var(--brand);text-transform:uppercase;margin-bottom:.6rem;
+}
+.section-head h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.35;margin:0 0 .85rem;font-weight:800;}
+.section-head p{color:var(--muted);margin:0;font-size:.98rem;}
+
+/* ---------- Feature grid ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem;}
+.feature-card{
+  background:var(--card);border-radius:var(--radius);padding:1.7rem 1.6rem;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#cfc7ff;}
+.feature-icon{
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  font-size:1.3rem;margin-bottom:1rem;color:#fff;
+  background:linear-gradient(135deg,var(--brand),#9a7bff);
+}
+.feature-card:nth-child(2) .feature-icon{background:linear-gradient(135deg,var(--brand-2),#ff9ec4);}
+.feature-card:nth-child(3) .feature-icon{background:linear-gradient(135deg,var(--brand-3),#6fe6da);}
+.feature-card:nth-child(4) .feature-icon{background:linear-gradient(135deg,#ff9a3c,#ffd66b);}
+.feature-card h3{margin:0 0 .55rem;font-size:1.08rem;font-weight:700;}
+.feature-card p{margin:0;color:var(--muted);font-size:.93rem;}
+
+/* ---------- Filter / rooms ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem;align-items:center;}
+.tag{
+  padding:.44rem 1.05rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);font-size:.88rem;transition:.22s;
+}
+.tag:hover{border-color:#b9aaff;color:var(--brand);}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(109,74,255,.28);}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem;}
+.room-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s;
+}
+.room-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.room-thumb{position:relative;aspect-ratio:16/10;background:#1a1738;overflow:hidden;}
+.room-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.room-card:hover .room-thumb img{transform:scale(1.06);}
+.room-thumb .chip{
+  position:absolute;top:.7rem;left:.7rem;padding:.2rem .65rem;border-radius:999px;
+  background:rgba(255,95,162,.92);color:#fff;font-size:.74rem;font-weight:700;
+}
+.room-thumb .views{
+  position:absolute;top:.7rem;right:.7rem;padding:.2rem .65rem;border-radius:999px;
+  background:rgba(15,12,40,.6);color:#fff;font-size:.74rem;
+}
+.room-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.room-body h3{margin:0;font-size:1.02rem;font-weight:700;}
+.room-body p{margin:0;color:var(--muted);font-size:.88rem;flex:1;}
+.room-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.4rem;}
+.room-meta .host{display:flex;align-items:center;gap:.5rem;font-size:.83rem;color:var(--ink-2);}
+.avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;}
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#f3f1fc;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .75rem;font-size:.8rem;color:var(--ink-2);transition:.22s;
+}
+.like-btn:hover,.fav-btn:hover{background:#e9e4ff;border-color:#c3b5ff;}
+.like-btn.liked{background:#ffe6ef;border-color:#ffb3cd;color:#d63b78;}
+.fav-btn.faved{background:#e6fbf8;border-color:#93e6dc;color:#0e8c80;}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.4rem 0;font-size:.95rem;}
+
+/* ---------- Highlights split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split-media{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:4/3;background:#e9e6f7;}
+.split-media img{width:100%;height:100%;object-fit:cover;}
+.split-text h2{font-size:clamp(1.45rem,2.4vw,2rem);margin:.4rem 0 1rem;font-weight:800;line-height:1.35;}
+.split-text p{color:var(--muted);font-size:.97rem;margin:0 0 1rem;}
+.check-list{display:grid;gap:.7rem;margin:1.2rem 0 0;}
+.check-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.94rem;color:var(--ink-2);}
+.check-list li::before{
+  content:"✓";flex:none;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;font-size:.72rem;font-weight:700;
+  background:#eae7ff;color:var(--brand);margin-top:.18rem;
+}
+
+/* ---------- Timeline / news ---------- */
+.timeline{position:relative;padding-left:1.6rem;}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2),transparent);}
+.timeline-item{position:relative;padding:0 0 1.9rem 1.2rem;}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.6rem;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);box-shadow:0 0 0 4px rgba(109,74,255,.14);
+}
+.timeline-item time{display:block;font-size:.8rem;color:var(--brand);font-weight:700;letter-spacing:.04em;}
+.timeline-item h3{margin:.35rem 0 .45rem;font-size:1.02rem;font-weight:700;}
+.timeline-item p{margin:0;color:var(--muted);font-size:.92rem;}
+
+/* ---------- FAQ ---------- */
+.faq-list{display:grid;gap:.9rem;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s;}
+.faq-item:hover{border-color:#cfc7ff;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.1rem 1.3rem;
+  font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q .plus{
+  flex:none;width:26px;height:26px;border-radius:50%;background:#f0edfd;color:var(--brand);
+  display:grid;place-items:center;font-weight:700;font-size:1rem;transition:.28s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.3rem;}
+.faq-a p{margin:0 0 1.1rem;color:var(--muted);font-size:.93rem;}
+.faq-item.open .faq-a{max-height:340px;}
+
+/* ---------- CTA ---------- */
+.cta-band{
+  background:linear-gradient(135deg,#241a55,#3b2478 60%,#5a2a86);
+  border-radius:26px;padding:3rem 2.4rem;color:#fff;
+  display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;
+  background:radial-gradient(closest-side,rgba(255,95,162,.42),transparent 68%);pointer-events:none;
+}
+.cta-band h2{margin:0 0 .8rem;font-size:clamp(1.4rem,2.4vw,1.95rem);font-weight:800;}
+.cta-band p{margin:0 0 1.5rem;color:#d8d3f6;font-size:.96rem;}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;position:relative;z-index:2;}
+.share-btn{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;
+  padding:.78rem 1.4rem;border-radius:999px;font-size:.95rem;font-weight:600;transition:.25s;
+}
+.share-btn:hover{background:rgba(255,255,255,.24);}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#100e24;color:#b8b4d6;padding:3.4rem 0 1.8rem;margin-top:4rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 1rem;font-weight:700;}
+.site-footer p{font-size:.9rem;margin:0 0 .8rem;color:#9895b8;}
+.site-footer ul{display:grid;gap:.55rem;}
+.site-footer ul a{font-size:.9rem;color:#b8b4d6;transition:.2s;}
+.site-footer ul a:hover{color:#fff;}
+.footer-bottom{
+  margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.83rem;color:#8b88ab;
+}
+
+/* ---------- Floating ---------- */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border:0;
+  display:grid;place-items:center;font-size:1.1rem;box-shadow:0 12px 28px rgba(109,74,255,.42);
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;z-index:70;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1c1940;color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.9rem;box-shadow:0 14px 34px rgba(10,8,30,.42);
+  opacity:0;visibility:hidden;transition:.3s;z-index:80;pointer-events:none;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid,.split,.cta-band{grid-template-columns:1fr;gap:2.2rem;}
+  .hero{padding:4.2rem 0 3.8rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.8rem;}
+}
+@media (max-width:768px){
+  body{font-size:15.5px;}
+  .nav-toggle{display:flex;}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;
+    background:var(--card);border-bottom:1px solid var(--line);
+    padding:.6rem 1rem 1rem;gap:.2rem;
+    box-shadow:0 18px 34px rgba(20,18,37,.12);
+    display:none;
+  }
+  .nav-list.open{display:flex;}
+  .nav-list a{width:100%;border-radius:12px;padding:.75rem .9rem;}
+  .section{padding:3.2rem 0;}
+  .hero-stats{gap:1.4rem;}
+  .hero-stats div b{font-size:1.28rem;}
+  .cta-band{padding:2.2rem 1.5rem;border-radius:20px;}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .room-grid,.feature-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="鬽影直播首页"><span class="logo-dot" aria-hidden="true"></span>鬽影直播</a>
+    <nav aria-label="主导航">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#rooms">热门直播间</a></li>
+        <li><a href="#play">玩法解析</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>实时开播 · 高清互动</span>
+        <h1>鬽影直播，把每一场<em>真人互动</em>变成随时可参与的高光现场</h1>
+        <p class="lead">鬽影直播是一款主打高清互动直播的应用。真人秀直播间、才艺主播连麦、弹幕互动与虚拟礼物玩法在这里自然融合，让观众从被动观看走向即时参与，无论深夜独处还是朋友围观，都能找到属于自己的直播间。</p>
+        <div class="hero-actions">
+          <a href="#rooms" class="btn btn-primary">浏览热门直播间</a>
+          <a href="#play" class="btn btn-ghost">了解互动玩法</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>120万+</b><span>日活观众</span></div>
+          <div><b>3.6万</b><span>签约主播</span></div>
+          <div><b>1080P</b><span>高清直播画质</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=70" alt="鬽影直播高清互动直播间现场画面，主播正在与观众连麦互动" loading="eager">
+        <div class="hero-badge">
+          <span class="live-tag"><i class="logo-dot" aria-hidden="true" style="width:8px;height:8px;box-shadow:none;"></i>正在直播</span>
+          <span>今夜人气榜 · 实时更新</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Platform Highlights</span>
+        <h2>为什么选择鬽影直播</h2>
+        <p>鬽影直播围绕“看得清、玩得动、留得住”三个方向打磨产品，把直播的临场感、互动的即时性和社群的归属感放在同一条体验链路上。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">HD</div>
+          <h3>高清低延迟直播</h3>
+          <p>自适应码率与边缘节点调度让画面在弱网环境下依然稳定，鬽影直播的直播间延迟控制在秒级，连麦对答几乎没有等待感。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">♪</div>
+          <h3>才艺主播内容矩阵</h3>
+          <p>声乐、舞蹈、乐器、脱口秀、手作与生活陪伴类主播形成多元内容池，用户在不同时段都能匹配到合适风格的直播间。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">◎</div>
+          <h3>互动玩法即时反馈</h3>
+          <p>弹幕、点歌、礼物特效、连麦 PK 与任务榜单组成完整互动链，观众每一次操作都能在画面中获得清晰可见的回应。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">☾</div>
+          <h3>夜间沉浸体验</h3>
+          <p>针对晚间观看场景优化的深色界面与弹幕密度管理，降低视觉疲劳，让长时间陪伴式观看更舒适。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="section" id="rooms" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Live Rooms</span>
+        <h2>正在开播的热门直播间</h2>
+        <p>按内容标签筛选你感兴趣的直播间。每个房间都支持点赞与收藏，收藏后的房间会出现在你的关注列表中，下次开播第一时间提醒。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="直播间标签筛选">
+        <button class="tag active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="tag" data-filter="music" role="tab" aria-selected="false">才艺声乐</button>
+        <button class="tag" data-filter="talk" role="tab" aria-selected="false">聊天陪伴</button>
+        <button class="tag" data-filter="dance" role="tab" aria-selected="false">舞蹈形体</button>
+        <button class="tag" data-filter="game" role="tab" aria-selected="false">游戏互动</button>
+      </div>
+
+      <div class="room-grid" id="roomGrid">
+        <article class="room-card" data-cat="music">
+          <div class="room-thumb">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=70" alt="鬽影直播才艺声乐直播间，主播在麦克风前演唱" loading="lazy">
+            <span class="chip">直播中</span><span class="views">1.8万人在看</span>
+          </div>
+          <div class="room-body">
+            <h3>夜阑听歌 · 点歌专场</h3>
+            <p>民谣与老歌点唱，观众投出歌单，弹幕刷屏即上麦互动。</p>
+            <div class="room-meta">
+              <span class="host"><img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=70" alt="声乐主播头像" loading="lazy">晚风姐姐</span>
+              <button class="like-btn" data-like="0">♥ <span>2461</span></button>
+            </div>
+            <button class="fav-btn" data-fav="0">☆ 收藏直播间</button>
+          </div>
+        </article>
+
+        <article class="room-card" data-cat="talk">
+          <div class="room-thumb">
+            <img src="https://images.unsplash.com/photo-1560089000-7433a4ebbd64?auto=format&fit=crop&w=700&q=70" alt="鬽影直播聊天陪伴直播间，主播在暖光下与观众对话" loading="lazy">
+            <span class="chip">直播中</span><span class="views">9500人在看</span>
+          </div>
+          <div class="room-body">
+            <h3>深夜电台 · 聊天陪伴</h3>
+            <p>连线听故事，匿名树洞投稿在弹幕里被温柔回应。</p>
+            <div class="room-meta">
+              <span class="host"><img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=70" alt="聊天主播头像" loading="lazy">阿释</span>
+              <button class="like-btn" data-like="0">♥ <span>1187</span></button>
+            </div>
+            <button class="fav-btn" data-fav="0">☆ 收藏直播间</button>
+          </div>
+        </article>
+
+        <article class="room-card" data-cat="dance">
+          <div class="room-thumb">
+            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=700&q=70" alt="鬽影直播舞蹈形体直播间，主播在练舞空间中完成舞蹈教学" loading="lazy">
+            <span class="chip">直播中</span><span class="views">1.2万人在看</span>
+          </div>
+          <div class="room-body">
+            <h3>零基础跟跳 · 节奏课堂</h3>
+            <p>慢速分解＋整段跟跳，直播间观众同步打卡动作。</p>
+            <div class="room-meta">
+              <span class="host"><img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=70" alt="舞蹈主播头像" loading="lazy">小满同学</span>
+              <button class="like-btn" data-like="0">♥ <span>3804</span></button>
+            </div>
+            <button class="fav-btn" data-fav="0">☆ 收藏直播间</button>
+          </div>
+        </article>
+
+        <article class="room-card" data-cat="game">
+          <div class="room-thumb">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="鬽影直播游戏互动直播间，主播在操作手柄并解说战局" loading="lazy">
+            <span class="chip">直播中</span><span class="views">2.3万人在看</span>
+          </div>
+          <div class="room-body">
+            <h3>双人组队赛 · 观众上车</h3>
+            <p>每局开放三位观众上车名额，实时语音沟通战术。</p>
+            <div class="room-meta">
+              <span class="host"><img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=70" alt="游戏主播头像" loading="lazy">北野K</span>
+              <button class="like-btn" data-like="0">♥ <span>5620</span></button>
+            </div>
+            <button class="fav-btn" data-fav="0">☆ 收藏直播间</button>
+          </div>
+        </article>
+
+        <article class="room-card" data-cat="music">
+          <div class="room-thumb">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=70" alt="鬽影直播器乐才艺直播间，主播在灯光下演奏吉他" loading="lazy">
+            <span class="chip">直播中</span><span class="views">6800人在看</span>
+          </div>
+          <div class="room-body">
+            <h3>吉他弹唱 · 原创试听</h3>
+            <p>新歌小样首次公开，观众可投票决定副歌编曲方向。</p>
+            <div class="room-meta">
+              <span class="host"><img class="avatar" src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=80&q=70" alt="器乐主播头像" loading="lazy">木子简</span>
+              <button class="like-btn" data-like="0">♥ <span>742</span></button>
+            </div>
+            <button class="fav-btn" data-fav="0">☆ 收藏直播间</button>
+          </div>
+        </article>
+
+        <article class="room-card" data-cat="talk">
+          <div class="room-thumb">
+            <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=700&q=70" alt="鬽影直播生活分享直播间，主播与连线观众一同出镜" loading="lazy">
+            <span class="chip">直播中</span><span class="views">8100人在看</span>
+          </div>
+          <div class="room-body">
+            <h3>八人连麦 · 话题夜话</h3>
+            <p>围绕一个话题自由开麦，麦序公平轮转，节奏轻快。</p>
+            <div class="room-meta">
+              <span class="host"><img class="avatar" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=80&q=70" alt="连麦主播头像" loading="lazy">昼白</span>
+              <button class="like-btn" data-like="0">♥ <span>1953</span></button>
+            </div>
+            <button class="fav-btn" data-fav="0">☆ 收藏直播间</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="section" id="play">
+    <div class="container split">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=900&q=70" alt="鬽影直播互动玩法示意，观众通过手机参与直播间弹幕与礼物互动" loading="lazy">
+      </div>
+      <div class="split-text">
+        <span class="kicker">How It Works</span>
+        <h2>鬽影直播的互动设计逻辑</h2>
+        <p>直播的乐趣来自“我说话、他回应”。鬽影直播把互动拆成三层：最低门槛的表达、看得见的反馈、可积累的关系。三层叠在一起，观众才会从一次偶然进入，变成每晚的习惯性打开。</p>
+        <ul class="check-list">
+          <li>弹幕与礼物特效同屏分区，表达意图不被画面遮挡，关键互动一目了然。</li>
+          <li>连麦麦序公开透明，上麦资格由贡献度与排队时间共同决定，减少随机插队争议。</li>
+          <li>直播间等级与主播徽章沉淀长期关系，老观众的回访会被主播与开播提示共同承接。</li>
+          <li>内容审核与举报入口前置，任何观众都能在房间内快速完成反馈，房间秩序可追溯。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section" id="news" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Latest Updates</span>
+        <h2>鬽影直播近期动态</h2>
+        <p>平台功能迭代、主播活动与内容专题的更新节奏，帮助用户了解鬽影直播正在发生什么。</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <time datetime="2026-12-20">2026年12月20日</time>
+          <h3>夜间画质引擎升级，弱网环境稳定性提升</h3>
+          <p>鬽影直播完成新一轮编码策略调整，夜间高峰时段的卡顿率明显下降，1080P 起播速度平均缩短，直播间切换更连贯。</p>
+        </article>
+        <article class="timeline-item">
+          <time datetime="2026-12-12">2026年12月12日</time>
+          <h3>“冬日声场”才艺主播联动专场开启</h3>
+          <p>声乐与器乐主播连续轮播，观众跨房间追更即可累计任务进度，专场期间点歌池与连麦席位同步翻倍。</p>
+        </article>
+        <article class="timeline-item">
+          <time datetime="2026-12-06">2026年12月6日</time>
+          <h3>直播间举报反馈通道上线，处理进度可查</h3>
+          <p>举报入口调整至房间底部常驻位置，观众提交反馈后可查看处理状态，平台同步优化了重复举报的去重逻辑。</p>
+        </article>
+        <article class="timeline-item">
+          <time datetime="2026-11-28">2026年11月28日</time>
+          <h3>新人主播成长计划第三期开放报名</h3>
+          <p>面向首次开播的主播提供流量扶持、直播画面调色指导与互动话术训练，帮助新人度过冷启动阶段。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于鬽影直播的常见问题</h2>
+        <p>以下问题来自用户高频反馈，涵盖观看、互动与开播三类场景。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">鬽影直播需要下载客户端才能观看吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>网页端可以直接进入直播间观看与发送弹幕，核心互动功能完整可用。若希望使用多房间切换提醒、连麦申请与礼物特效等完整体验，建议安装移动客户端。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">直播间画质为什么有时会自动变化？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>鬽影直播采用自适应码率策略。当网络波动时系统会临时降低码率以保证画面连续，网络恢复后自动回到高清档位，过程中不会中断播放。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">普通观众怎样申请连麦上麦？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>进入支持连麦的直播间后点击申请麦位，系统会按排队顺序与房间规则安排上麦。主播开放麦序时会通过提示音通知，麦位使用结束后自动回到排队状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何成为鬽影直播的主播？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>完成实名认证后即可提交开播申请，平台会在一个工作日内完成审核。审核通过后可选择内容分类、设置直播间标题与封面，并领取新人流量扶持。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">遇到不当内容可以举报吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。每个直播间底部都提供举报入口，选择对应类型并提交即可。平台收到反馈后会核验处理，并在反馈通道中保留处理记录。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="join">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>今晚八点，来鬽影直播找一间属于你的房间</h2>
+          <p>把想看的演出、想聊的话题、想认识的表达者放进同一个直播间。分享给你的朋友，让更多人一起参与这场实时发生的高光时刻。</p>
+        </div>
+        <div class="cta-actions">
+          <a href="#rooms" class="btn btn-primary">进入直播间</a>
+          <button class="share-btn" id="shareBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>鬽影直播</h3>
+        <p>鬽影直播致力于打造高清、稳定、互动友好的真人直播间，为观众与主播搭建真实可感的连接场景。</p>
+        <p>内容分类：才艺声乐 · 聊天陪伴 · 舞蹈形体 · 游戏互动</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#features">平台特色</a></li>
+          <li><a href="#rooms">热门直播间</a></li>
+          <li><a href="#play">玩法解析</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>用户服务</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#faq">开播指引</a></li>
+          <li><a href="#faq">举报与反馈</a></li>
+          <li><a href="#join">分享直播间</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容公约</h3>
+        <ul>
+          <li><a href="#faq">直播间行为规范</a></li>
+          <li><a href="#faq">弹幕文明约定</a></li>
+          <li><a href="#faq">未成年人保护</a></li>
+          <li><a href="#faq">主播成长计划</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 鬽影直播 · 高清互动直播平台</span>
+      <span>本页面内容用于展示鬽影直播平台功能与互动玩法</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "鬽影直播",
+  "url": "https://www.meiyinglive.com/",
+  "description": "鬽影直播是面向年轻人的高清互动直播平台，提供真人秀直播、才艺主播、互动连麦与直播间玩法。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "鬽影直播",
+    "url": "https://www.meiyinglive.com/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(navList.querySelectorAll('a'), function(a){ a.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var tags = document.querySelectorAll('.tag');
+  var cards = document.querySelectorAll('.room-card');
+  tags.forEach(function(tag){
+    tag.addEventListener('click', function(){
+      tags.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tag.classList.add('active');
+      tag.setAttribute('aria-selected','true');
+      var cat = tag.dataset.filter;
+      var visible = 0;
+      cards.forEach(function(card){
+        var show = (cat === 'all' || card.dataset.cat === cat);
+        card.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      var tip = document.getElementById('emptyTip');
+      if(visible === 0){
+        if(!tip){
+          tip = document.createElement('p');
+          tip.id = 'emptyTip';
+          tip.className = 'empty-tip';
+          tip.textContent = '该标签下暂时没有正在直播的房间，换个分类看看。';
+          document.getElementById('roomGrid').appendChild(tip);
+        }
+      } else if(tip){
+        tip.remove();
+      }
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10);
+      span.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      if(liked) showToast('已点赞，为这位主播加一分人气');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.textContent = faved ? '★ 已收藏' : '☆ 收藏直播间';
+      if(faved) showToast('已加入关注列表，开播时会提醒你');
+      else showToast('已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，去分享给朋友吧');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制，去分享给朋友吧'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      ta.remove();
+    }
+  });
+
+  /* 回到顶部 + 显示控制 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
